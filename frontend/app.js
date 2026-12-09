@@ -330,15 +330,16 @@ if (providerForm) {
     details.append(summary);
 
     group.categories.forEach(category => {
-      const subheading = document.createElement("h4");
-      subheading.className = "service-subheading";
+      const subcategory = document.createElement("details");
+      subcategory.className = "service-subcategory";
+      const subheading = document.createElement("summary");
       subheading.textContent = category.name;
-      details.append(subheading);
+      subcategory.append(subheading);
       if (category.note) {
         const note = document.createElement("p");
         note.className = "service-hint";
         note.textContent = category.note;
-        details.append(note);
+        subcategory.append(note);
       }
       const options = document.createElement("div");
       options.className = "service-options";
@@ -351,7 +352,8 @@ if (providerForm) {
         link.textContent = serviceName;
         options.append(link);
       });
-      details.append(options);
+      subcategory.append(options);
+      details.append(subcategory);
     });
     article.append(details);
     grid.append(article);
