@@ -1,0 +1,57 @@
+name: Validate Fix&Spacebook preview
+
+on:
+  push:
+    branches:
+      - feature/service-taxonomy-v0.1
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/validate-preview.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/validate-preview.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Check JavaScript syntax
+        run: |
+          node --check frontend/app.js
+          node --check frontend/services.js
+          node --check frontend/presentation.js
+          node --check frontend/auth.js
+      - name: Check frontend assets
+        run: |
+          test -f frontend/index.html
+          test -f frontend/style.css
+          test -f frontend/services.js
+          grep -q 'services.js' frontend/index.html
+          grep -q 'app.js' frontend/index.html
+      - name: Check taxonomy structure
+        run: |
+          node --input-type=commonjs <<'NODE'
+          const fs = require('fs');
+          const vm = require('vm');
+          const context = { window: {} };
+          vm.runInNewContext(fs.readFileSync('frontend/services.js', 'utf8'), context);
+          const catalog = context.window.FIX_TAXONOMY;
+          if (!catalog || catalog.groups.length !== 10) throw new Error('Expected 10 main groups');
+          const paths = catalog.services.map(item => item.path);
+          if (!paths.length || new Set(paths).size !== paths.length) throw new Error('Empty or duplicate service paths');
+          for (const group of catalog.groups) {
+            if (!group.categories.length) throw new Error('Group without categories: ' + group.name);
+            for (const category of group.categories) {
+              if (!category.services.length) throw new Error('Category without services: ' + category.name);
+            }
+          }
+          console.log('Taxonomy OK:', catalog.groups.length, 'groups,', paths.length, 'services');
+          NODE
