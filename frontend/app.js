@@ -289,6 +289,96 @@ if (providerForm) {
   });
 }
 
+
+/* Wspólny katalog usług — źródło dla kart i obu formularzy. */
+(function renderSharedServiceCatalog() {
+  const catalog = window.FIX_TAXONOMY;
+  if (!catalog) return;
+
+  const requestSelect = document.querySelector("#category");
+  const providerSelect = document.querySelector("#provider-category");
+  const grid = document.querySelector("#uslugi .service-grid");
+  if (!requestSelect || !providerSelect || !grid) return;
+
+  function fillSelect(select, firstLabel) {
+    select.replaceChildren(new Option(firstLabel, ""));
+    catalog.groups.forEach(group => {
+      const optgroup = document.createElement("optgroup");
+      optgroup.label = group.name;
+      group.categories.forEach(category => {
+        category.services.forEach(([serviceName]) => {
+          const value = [group.name, category.name, serviceName].join(" / ");
+          optgroup.append(new Option(category.name + " — " + serviceName, value));
+        });
+      });
+      select.append(optgroup);
+    });
+  }
+  fillSelect(requestSelect, "Wybierz usługę");
+  fillSelect(providerSelect, "Wybierz usługę");
+
+  grid.replaceChildren();
+  catalog.groups.forEach(group => {
+    const article = document.createElement("article");
+    article.className = "service-card";
+    const details = document.createElement("details");
+    details.className = "service-details";
+    const summary = document.createElement("summary");
+    const heading = document.createElement("h3");
+    heading.textContent = group.name;
+    summary.append(heading);
+    details.append(summary);
+
+    group.categories.forEach(category => {
+      const subheading = document.createElement("h4");
+      subheading.className = "service-subheading";
+      subheading.textContent = category.name;
+      details.append(subheading);
+      if (category.note) {
+        const note = document.createElement("p");
+        note.className = "service-hint";
+        note.textContent = category.note;
+        details.append(note);
+      }
+      const options = document.createElement("div");
+      options.className = "service-options";
+      category.services.forEach(([serviceName]) => {
+        const link = document.createElement("a");
+        link.className = "service-option";
+        link.href = "#dodaj-zlecenie";
+        link.dataset.serviceCategory = [group.name, category.name, serviceName].join(" / ");
+        link.dataset.serviceName = serviceName;
+        link.textContent = serviceName;
+        options.append(link);
+      });
+      details.append(options);
+    });
+    article.append(details);
+    grid.append(article);
+  });
+
+  document.querySelectorAll(".service-details").forEach(panel => {
+    panel.addEventListener("toggle", () => {
+      if (!panel.open) return;
+      document.querySelectorAll(".service-details").forEach(other => {
+        if (other !== panel) other.open = false;
+      });
+    });
+  });
+
+  function setPlaceholder(select, textarea, fallback) {
+    if (!select || !textarea) return;
+    const selected = catalog.services.find(service => service.path === select.value);
+    textarea.placeholder = selected
+      ? (select === requestSelect ? selected.exampleRequest : selected.exampleOffer)
+      : fallback;
+  }
+  requestSelect.addEventListener("change", () =>
+    setPlaceholder(requestSelect, description, defaultDescriptionPlaceholder));
+  providerSelect.addEventListener("change", () =>
+    setPlaceholder(providerSelect, providerDescription, defaultProviderDescriptionPlaceholder));
+})();
+
 // Wyszukiwanie kategorii
 const searchForm = document.querySelector("#service-search-form");
 const searchInput = document.querySelector("#service-search");
