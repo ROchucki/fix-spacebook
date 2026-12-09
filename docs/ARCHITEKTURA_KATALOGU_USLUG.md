@@ -1,152 +1,160 @@
-# Architektura katalogu usług — wersja robocza 0.1
+# Katalog usług Fix&Spacebook — taksonomia robocza 0.2
 
-**Status:** dokument koncepcyjny do przeglądu w Draft Pull Request  
-**Zakres:** model i wstępna organizacja katalogu usług Fix&Spacebook  
-**Charakter decyzji:** propozycje robocze; struktura nie jest zatwierdzoną taksonomią produkcyjną
+**Status:** implementacja przygotowana w gałęzi Draft PR #2; do przeglądu przed scaleniem.  
+**Punkt odniesienia interfejsu:** https://rochucki.github.io/fix-spacebook/frontend/#start  
+**Zakres:** uporządkowanie kategorii i usług w istniejącym interfejsie, bez przebudowy layoutu i bez zmian Supabase.
 
-## 1. Cel dokumentu
+## 1. Zasady produktu
 
-Celem jest przygotowanie podstaw do uporządkowania katalogu usług w Fix&Spacebook. Dokument opisuje proponowany model, zachowuje pierwotną listę kategorii jako materiał wejściowy oraz wskazuje kwestie wymagające analizy i decyzji.
+- Ogłoszenia „Zlecę pracę” i „Wykonam” są przeznaczone dla osób prywatnych jako wykonawców; nie są kanałem ofertowym dla firm.
+- Katalog koncentruje się na małych i średnich pracach, które osoba prywatna może realnie wykonać.
+- Szersze obszary z pierwotnej biblioteki nie są automatycznie kasowane. Są przenoszone do odpowiednich grup, ograniczane do bezpiecznego zakresu albo oznaczane jako wymagające osobnej decyzji.
+- Nazwy mają opisywać zadanie zrozumiałe dla klienta, a nie wyłącznie zawód wykonawcy.
+- Każda usługa ma jedno główne przypisanie. Synonimy i frazy wyszukiwania nie tworzą kolejnych kopii usługi.
+- Tryb zdalny/stacjonarny, lokalizacja, termin, pilność, cena i dostępność są atrybutami/filtrami, a nie kategoriami.
+- Sprzedaż, wynajem i wypożyczanie przedmiotów nie są usługami i wymagają osobnego modelu.
 
-Katalog będzie rozwijany iteracyjnie. Nazwy, przypisania, podział i zakres kategorii mogą być korygowane w trakcie prac. Żadna z przedstawionych niżej propozycji grupowania nie jest ostateczna.
+## 2. Model danych
 
-## 2. Zasady produktowe i ograniczenia
+Trzy poziomy widoczne dla użytkownika:
 
-1. Ogłoszenia „Zlecę pracę” i „Wykonam” są przeznaczone dla osób prywatnych jako wykonawców; nie są kanałem ofertowym dla firm.
-2. Katalog powinien koncentrować się na małych i średnich pracach, które mogą być realnie wykonywane przez osoby prywatne.
-3. Nie należy automatycznie odrzucać szerszych rodzajów usług. Każdy obszar trzeba ocenić pod kątem sensu dla platformy, sposobu realizacji, wymagań prawnych i bezpieczeństwa.
-4. Katalog powinien używać nazw zrozumiałych dla zwykłego użytkownika, a nie wyłącznie terminologii branżowej.
-5. Jedna konkretna usługa powinna mieć jedno podstawowe miejsce w strukturze. Wyszukiwanie może jednak odnajdywać ją przez synonimy i powiązane określenia.
-6. Zmiany taksonomii powinny być możliwe bez niekontrolowanego gubienia lub błędnego przypisywania istniejących ogłoszeń. Szczegóły techniczne migracji i zachowania identyfikatorów wymagają osobnego projektu.
+1. **Grupa** — szeroki obszar na ekranie kategorii.
+2. **Kategoria** — rodzaj prac wewnątrz grupy.
+3. **Usługa** — konkretne zadanie wybierane w formularzu.
 
-## 3. Proponowany model: trzy poziomy
+Dodatkowo, poza hierarchią:
+- synonimy i frazy potoczne — do wyszukiwarki;
+- atrybuty — lokalizacja, zdalnie/stacjonarnie, termin, pilność, budżet, dostępność;
+- ograniczenia — kwalifikacje, bezpieczeństwo i zakres prawny.
 
-Rekomendowany jest model trójpoziomowy:
+## 3. Docelowe grupy i kategorie
 
-1. **Grupa usług** — szeroki obszar, który ułatwia orientację w katalogu.
-2. **Kategoria** — konkretny rodzaj prac lub usług w obrębie grupy.
-3. **Usługa** — czynność lub rezultat, którego dotyczy ogłoszenie.
+### 1. Dom i mieszkanie
+- Drobne prace budowlane
+- Elektryka — drobne prace
+- Hydraulika — drobne prace
+- Malowanie i odświeżanie
+- Meble i zabudowy
+- Remont i wykończenie
+- Złota rączka
 
-Przykład poglądowy:
+### 2. Sprzątanie i porządki
+- Mieszkania i domy
+- Dodatkowe porządki
 
-- Dom i nieruchomości
-  - Hydraulika
-    - Naprawa cieknącego kranu
-    - Wymiana syfonu
-  - Malowanie
-    - Malowanie pokoju
-    - Malowanie ogrodzenia
+### 3. Ogród i otoczenie
+- Pielęgnacja ogrodu
+- Prace wokół domu
 
-Przykłady służą wyłącznie pokazaniu poziomów. Nie stanowią kompletnej ani zatwierdzonej listy usług.
+### 4. Transport i przeprowadzki
+- Transport rzeczy
+- Pomoc przy przeprowadzce
 
-## 4. Pierwotna lista kategorii — materiał wejściowy
+### 5. Motoryzacja i rowery
+- Rowery i hulajnogi
+- Samochód — pielęgnacja i drobna pomoc
 
-Poniższa lista jest zachowana jako materiał źródłowy do oceny. Nie należy traktować jej jako gotowej struktury docelowej:
+### 6. Opieka i pomoc codzienna
+- Opieka nad zwierzętami
+- Pomoc w codziennych sprawach
+- Pomoc rodzinie (ograniczenia bezpieczeństwa; zakres do osobnego zatwierdzenia)
 
-1. Budowa domu
-2. Elektryk
-3. Hydraulik
-4. Malarz
-5. Meble i zabudowa
-6. Montaż i naprawa
-7. Motoryzacja
-8. Ogród
-9. Organizacja imprez
-10. Projektowanie
-11. Remont
-12. Sprzątanie
-13. Szkolenia i języki obce
-14. Transport
-15. Usługi dla biznesu
-16. Usługi finansowe
-17. Usługi prawne i administracyjne
-18. Usługi zdalne
-19. Zdrowie i uroda
-20. Złota rączka
+### 7. Nauka, szkolenia i języki
+- Korepetycje i nauka
+- Umiejętności i szkolenia
 
-Lista miesza różne typy pojęć: branże, zawody, obszary prac, sposoby świadczenia usług i grupy odbiorców. W dalszej analizie należy ujednolicić poziom nazewnictwa i zdecydować, które pozycje są grupami, kategoriami, usługami lub wymagają rozdzielenia.
+### 8. Projektowanie, kreatywne i wydarzenia
+- Projektowanie i grafika
+- Fotografia i wideo
+- Pomoc przy wydarzeniach
 
-## 5. Wstępna propozycja grupowania
+### 9. Usługi zdalne i pomoc administracyjna
+- Prosta pomoc biurowa
+- Teksty i języki
+- Wsparcie małej działalności
+- Usługi specjalistyczne — zakres ograniczony
 
-Poniższe grupy są hipotezą roboczą do sprawdzenia, a nie decyzją:
+### 10. Uroda i pielęgnacja
+- Usługi kosmetyczne i pielęgnacyjne (niemedyczne)
 
-| Grupa robocza | Pozycje z listy wejściowej do rozważenia |
+Pełna lista usług oraz przykłady do formularzy są utrzymywane w jednym źródle danych: `frontend/services.js`. Interfejs kategorii i oba formularze korzystają z tego samego katalogu.
+
+## 4. Mapowanie pierwotnych 20 pozycji
+
+| Pozycja źródłowa | Nowe miejsce / decyzja |
 |---|---|
-| Dom i nieruchomości | Budowa domu, Remont, Elektryk, Hydraulik, Malarz |
-| Montaż i naprawy | Meble i zabudowa, Montaż i naprawa, Złota rączka |
-| Motoryzacja | Motoryzacja |
-| Ogród i otoczenie | Ogród |
-| Transport i przeprowadzki | Transport |
-| Usługi osobiste i pomoc | Sprzątanie, Organizacja imprez; ewentualnie inne obszary po analizie |
-| Wiedza, projektowanie i usługi zdalne | Szkolenia i języki obce, Projektowanie, Usługi zdalne |
-| Pozostałe obszary do oceny | Usługi dla biznesu, Usługi finansowe, Usługi prawne i administracyjne, Zdrowie i uroda |
+| Budowa domu | Dom i mieszkanie → Drobne prace budowlane; prace konstrukcyjne i duże budowy nie są typowym zakresem prywatnych zleceń MVP |
+| Elektryk | Dom i mieszkanie → Elektryka — drobne prace; czynności wymagające kwalifikacji tylko przez uprawnione osoby |
+| Hydraulik | Dom i mieszkanie → Hydraulika — drobne prace |
+| Malarz | Dom i mieszkanie → Malowanie i odświeżanie |
+| Meble i zabudowa | Dom i mieszkanie → Meble i zabudowy |
+| Montaż i naprawa | Rozdzielone według miejsca i rodzaju pracy: meble, remont, złota rączka, rowery |
+| Motoryzacja | Motoryzacja i rowery |
+| Ogród | Ogród i otoczenie |
+| Organizacja imprez | Projektowanie, kreatywne i wydarzenia → Pomoc przy wydarzeniach |
+| Projektowanie | Projektowanie, kreatywne i wydarzenia → Projektowanie i grafika |
+| Remont | Dom i mieszkanie → Remont i wykończenie |
+| Sprzątanie | Sprzątanie i porządki |
+| Szkolenia i języki obce | Nauka, szkolenia i języki |
+| Transport | Transport i przeprowadzki |
+| Usługi dla biznesu | Usługi zdalne i pomoc administracyjna → Wsparcie małej działalności; tylko proste zadania możliwe dla osoby prywatnej |
+| Usługi finansowe | Nie uruchamiać doradztwa finansowego/inwestycyjnego jako zwykłej usługi P2P; dopuszczona wyłącznie techniczna pomoc administracyjna po osobnej weryfikacji |
+| Usługi prawne i administracyjne | Prosta pomoc administracyjna; doradztwo i reprezentacja prawna poza zwykłym katalogiem |
+| Usługi zdalne | Atrybut realizacji, nie osobna grupa; konkretna usługa pozostaje w swojej dziedzinie |
+| Zdrowie i uroda | Uroda i pielęgnacja — wyłącznie niemedyczne usługi; świadczenia zdrowotne i diagnostyczne wymagają odrębnego modelu |
+| Złota rączka | Dom i mieszkanie → Złota rączka; pomoc codzienna przeniesiona do grupy Opieka i pomoc codzienna |
 
-Ta propozycja wymaga dalszej walidacji. W szczególności „Usługi osobiste i pomoc” może okazać się zbyt szeroką grupą i wymagać podziału. „Pozostałe obszary do oceny” nie oznaczają automatycznego usunięcia wymienionych usług.
+Oryginalna lista 20 pozycji pozostaje zachowana jako materiał źródłowy. Powyższe mapowanie nie oznacza, że wszystkie rodzaje usług specjalistycznych są automatycznie dopuszczone do publikacji.
 
-## 6. Przykładowe rozwinięcie kategorii
+## 5. Wspólne reguły formularzy i zapisu
 
-Przykłady poniżej ilustrują możliwą szczegółowość poziomu usługi. Nie są kompletną listą ani potwierdzeniem, że każda pozycja zostanie dopuszczona.
+- Ekran kategorii pokazuje grupy jako istniejące karty rozwijane.
+- Wewnątrz karty są kategorie, a pod nimi konkretne usługi.
+- Wybór usługi w karcie prowadzi do istniejącego formularza „Dodaj zlecenie” i ustawia tę samą usługę w polu wyboru.
+- Formularz „Wykonam usługi” korzysta z identycznego katalogu.
+- Wartość przekazywana do istniejącego pola tekstowego `jobs.category` jest czytelną ścieżką: `Grupa / Kategoria / Usługa`.
+- Nie dodano nowej kolumny, migracji, tabeli ani polityki RLS. Nie zmieniono backendu.
+- Stare wpisy w `jobs.category` pozostają bez zmian; ta wersja nie wykonuje migracji historycznych rekordów.
 
-### Dom i nieruchomości
-- Hydraulika: naprawa cieknącego kranu, wymiana syfonu, udrożnienie odpływu.
-- Malowanie: malowanie pokoju, odświeżenie ścian, malowanie ogrodzenia.
-- Prace remontowe: montaż listew, drobne naprawy ścian, silikonowanie.
+## 6. Wyszukiwanie i atrybuty
 
-### Montaż i naprawy
-- Meble: składanie mebli, montaż półek, regulacja drzwi szafki.
-- Drobne naprawy: naprawa klamki, wymiana uchwytu, mocowanie elementów.
+Wyszukiwarka obejmuje nazwy grup, kategorii i usług. W kolejnej iteracji należy rozszerzyć aliasy o pełny zestaw synonimów z oryginalnej biblioteki i nazwy potoczne.
 
-### Ogród i otoczenie
-- Koszenie trawnika, grabienie liści, przycinanie żywopłotu, porządkowanie działki.
+Atrybuty do rozwoju poza hierarchią:
+- lokalizacja i promień;
+- zdalnie / stacjonarnie / z dojazdem;
+- termin i pilność;
+- budżet lub proponowana cena;
+- dostępność wykonawcy.
 
-### Transport i przeprowadzki
-- Przewóz pojedynczych przedmiotów, pomoc przy przenoszeniu, pomoc w pakowaniu.
+## 7. Bezpieczeństwo i ograniczenia zakresu
 
-### Motoryzacja
-- Drobne prace i pomoc przy samochodzie lub rowerze — zakres należy doprecyzować z uwzględnieniem kompetencji, bezpieczeństwa i odpowiedzialności.
+- Elektryka, instalacje, prace konstrukcyjne, motoryzacja i inne prace podwyższonego ryzyka wymagają oceny kwalifikacji oraz zgodności z prawem.
+- Opieka nad dziećmi i osobami wymagającymi szczególnej opieki wymaga osobnych zasad bezpieczeństwa i weryfikacji.
+- Usługi zdrowotne, diagnostyczne, prawne, podatkowe, inwestycyjne i księgowe nie mogą być oferowane bez osobnego ustalenia wymogów, kwalifikacji i odpowiedzialności.
+- Interfejs nie może sugerować, że sama obecność kategorii jest potwierdzeniem uprawnień wykonawcy.
+- Firmy nie są wykonawcami ogłoszeń „Wykonam”; katalog jest przeznaczony dla osób prywatnych.
 
-## 7. Kryteria oceny kategorii i usług
+## 8. Wzorce rynkowe i wnioski
 
-Każdą pozycję należy oceniać co najmniej według następujących kryteriów:
+Analiza rynku platform usług lokalnych z 28–29.11.2026 obejmuje Airtasker, TaskRabbit, Thumbtack, Handy, OLX i Fixly oraz platformy pracy zdalnej. Z raportu wynikają trzy istotne wnioski projektowe:
+- katalog powinien być zorientowany na konkretne zadania klienta, a nie na samą listę zawodów;
+- drobne prace domowe, montaż mebli, sprzątanie, ogród, transport i pomoc lokalna stanowią czytelny zakres startowy dla modelu P2P;
+- nie należy kopiować modelu płatnych kontaktów bez gwarancji zlecenia ani zakładać popytu bez danych. Raport nie dostarcza wiarygodnej publicznej wielkości polskiego rynku drobnych usług P2P.
 
-- **Zrozumiałość:** czy użytkownik łatwo rozpozna, gdzie dodać ogłoszenie?
-- **Wykonalność przez osobę prywatną:** czy typowa praca może być wykonana przez prywatnego wykonawcę, a jeśli nie — czy wymaga szczególnych uprawnień lub kwalifikacji?
-- **Ryzyko i regulacje:** czy praca wiąże się z wymaganiami prawnymi, licencją, odpowiedzialnością zawodową lub istotnym ryzykiem dla zdrowia i mienia?
-- **Popyt i częstotliwość:** czy istnieje wystarczająco częsta potrzeba publikowania takich ogłoszeń?
-- **Jednoznaczność:** czy pozycja nie dubluje innej kategorii lub usługi?
-- **Skalowalność:** czy strukturę można rozszerzyć o kolejne usługi, języki i rynki bez przebudowy całego katalogu?
-- **Użyteczność wyszukiwania:** czy użytkownik znajdzie usługę także wtedy, gdy użyje potocznej nazwy lub synonimu?
+To są wskazówki produktowe, nie dowód popytu na każdą pozycję katalogu.
 
-## 8. Kwestie nierozstrzygnięte
+## 9. Testy i ograniczenia tej iteracji
 
-Do dalszej pracy pozostają:
+- Wspólny katalog jest źródłem danych dla kart i formularzy.
+- Należy sprawdzić w przeglądarce: rozwijanie grup, wyszukiwanie po polskich znakach, wybór usługi z karty, wybór usługi w obu formularzach oraz poprawność wartości wysyłanej do `jobs.category`.
+- Nie przeprowadzono testu zapisu w Supabase ani migracji danych.
+- Nie zmieniono CSS poza ewentualnym minimalnym stylem nagłówków podkategorii; bazowy układ, kolory, karty, nawigacja i sekcje pozostają takie jak w istniejącym frontendzie.
 
-1. Czy wszystkie 20 pozycji wejściowych powinny pozostać w katalogu, a jeśli tak — na którym poziomie?
-2. Czy „Budowa domu” należy ograniczyć do drobnych prac, czy zachować jako szerszy obszar z wyraźnym rozróżnieniem zakresu i wymagań?
-3. Jak rozdzielić prace wymagające uprawnień lub specjalistycznej odpowiedzialności od prac możliwych do wykonania przez osoby prywatne?
-4. Czy usługi dla biznesu, finansowe, prawne, administracyjne, zdrowotne i kosmetyczne pasują do modelu platformy oraz jakie ograniczenia powinny im towarzyszyć?
-5. Czy „Usługi zdalne” powinny być osobną grupą, czy raczej cechą/sposobem realizacji przypisywanym do usług z innych grup?
-6. Jak rozdzielić zawody (np. elektryk, hydraulik, malarz) od rodzaju pracy, aby użytkownik szukał przede wszystkim zadania, które chce zlecić?
-7. Jakie synonimy, warianty regionalne i nazwy potoczne powinny wspierać wyszukiwarkę?
-8. Jakie dane analityczne lub badanie rynku będą podstawą oceny popytu i wielkości grup?
-9. Jakie stabilne identyfikatory i zasady wersjonowania będą potrzebne, aby przyszłe korekty nie naruszały istniejących ogłoszeń?
+## 10. Poza zakresem tej iteracji
 
-## 9. Dalszy sposób pracy
-
-Proponowana kolejność:
-
-1. Zweryfikować strukturę na tle katalogów porównywalnych platform i dostępnych danych rynkowych.
-2. Ocenić każdą z 20 pozycji według kryteriów z sekcji 7.
-3. Uzgodnić docelowe grupy i kategorie, a następnie rozwijać listy konkretnych usług.
-4. Przetestować nazwy i ścieżki wyboru na przykładowych ogłoszeniach „Zlecę pracę” i „Wykonam”.
-5. Dopiero po zatwierdzeniu modelu przygotować osobny zakres implementacji w aplikacji i ewentualne zmiany danych.
-
-## 10. Stan obecny aplikacji — punkt odniesienia
-
-W chwili przygotowania tej propozycji frontend na gałęzi `main` zawiera prosty katalog oparty na pięciu widocznych grupach: „Naprawy”, „Dom i ogród”, „Przeprowadzki”, „Opieka” i „Inne”. Formularze ogłoszeń mają własne listy wyboru kategorii. Jest to stan istniejącego interfejsu, a nie implementacja opisanego tutaj modelu trójpoziomowego.
-
-Niniejszy dokument nie zmienia frontendu, formularzy, bazy Supabase, polityk RLS ani wdrożenia. Nie ustanawia też jeszcze ostatecznej taksonomii.
-
----
-
-**Status końcowy tej wersji:** materiał do przeglądu i korekt w Draft Pull Request. Wszystkie grupy i przykłady w sekcjach 5–6 pozostają propozycjami roboczymi.
+- Nowy layout lub nowa aplikacja.
+- Zmiana wyglądu nagłówka, hero, nawigacji, kart, konta i formularzy.
+- Zmiany Supabase, RLS, migracje i modyfikacja istniejących rekordów.
+- Wdrożenie na `main` i publikacja produkcyjna.
+- Pełna walidacja kwalifikacji wykonawców oraz regulamin usług specjalistycznych.
