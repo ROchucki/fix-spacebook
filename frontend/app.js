@@ -78,9 +78,13 @@ function updateProviderDescriptionPlaceholder() {
     return;
   }
 
-  providerDescription.placeholder =
-    providerDescriptionPlaceholders[providerCategorySelect.value] ||
-    defaultProviderDescriptionPlaceholder;
+  const selectedService = window.FIX_TAXONOMY?.services?.find(
+    service => service.path === providerCategorySelect.value
+  );
+  providerDescription.placeholder = selectedService
+    ? selectedService.exampleOffer
+    : providerDescriptionPlaceholders[providerCategorySelect.value] ||
+      defaultProviderDescriptionPlaceholder;
 }
 
 if (providerCategorySelect && providerDescription) {
