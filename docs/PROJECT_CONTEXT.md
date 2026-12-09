@@ -1,6 +1,6 @@
 # Fix&Spacebook — punkt kontrolny
 
-Aktualizacja: 2026-10-19.
+Aktualizacja: 2026-12-09.
 
 ## Produkt i repozytoria
 
@@ -83,3 +83,26 @@ Narzędzia tej sesji pozwalają odczytać Project Files, lecz nie udostępniają
 5. Zaktualizować istniejące załączniki Space, gdy będzie dostępna operacja zapisu; nie generować zastępczego pliku do ręcznej podmiany.
 
 Cały audyt nie jest zakończony. Demo, hosting, lokalne kopie i produkcyjna konfiguracja pozostają nietknięte.
+
+
+## Aktualizacja audytu — 2026-12-09
+
+### Zakres i ustalenia
+
+- Przeanalizowano raport Claude dotyczący repozytorium `ROchucki/fix-spacebook`.
+- Niezależnie potwierdzono w GitHub, że repozytorium ma widoczność **public**.
+- Ustalono, że obecna widoczność repozytorium pozostaje bez zmian.
+- Właściciel projektu potwierdził, że zna aktualny stan Supabase i na tym etapie nie chce wprowadzać zmian.
+- Architektura frontendu jest nadal rozwijana. Raport Claude traktujemy jako materiał pomocniczy, a nie potwierdzenie pełnego działania aplikacji.
+
+### Decyzja właściciela
+
+Na dzień 2026-12-09 pozostawić projekt w obecnym stanie. Nie zmieniać widoczności repozytorium, konfiguracji Supabase ani kodu.
+
+### Ograniczenia audytu
+
+Nie przeprowadzono w ramach tej kontroli pełnego testu aplikacji ani niezależnej weryfikacji konfiguracji Supabase. Nie uznaje się całego audytu projektu za zakończony.
+
+### Punkt wznowienia
+
+Kontynuować prace od aktualnego stanu repozytorium. Przed kolejnymi zmianami ponownie sprawdzić właściwe źródła i uzyskać zgodę właściciela.
