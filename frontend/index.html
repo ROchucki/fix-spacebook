@@ -33,7 +33,7 @@
 <div class="section-heading"><p class="eyebrow">Dla wykonawcy usług</p><h2 id="provider-title">Dodaj ofertę usług</h2><p class="lead">Opisz, jakie usługi oferujesz. Oferta nie jest jeszcze zapisywana w bazie.</p></div>
 <article id="provider-preview" hidden><h3>Podgląd testowej oferty</h3><p>Tu po wysłaniu formularza pojawi się oferta.</p></article>
 <form id="provider-form" class="request-form">
-<div class="form-field"><label for="provider-name">Nazwa wykonawcy lub firmy</label><input id="provider-name" name="providerName" type="text" autocomplete="organization" placeholder="Np. Serwis Rowerowy Zielona 12" required></div>
+<div class="form-field"><label for="provider-name">Imię lub nazwa wyświetlana wykonawcy</label><input id="provider-name" name="providerName" type="text" autocomplete="organization" placeholder="Np. Jan Kowalski" required></div>
 <div class="form-field"><label for="provider-category">Kategoria usługi</label><select id="provider-category" name="providerCategory" required><option value="">Wybierz kategorię</option><option value="Naprawy samochodow">Naprawy samochodów</option><option value="Naprawy rowerow">Naprawy rowerów</option><option>Naprawy AGD i RTV</option><option value="Sprzatanie">Sprzątanie</option><option>Prace ogrodowe</option><option>Przeprowadzki</option><option value="Opieka nad zwierzetami">Opieka nad zwierzętami</option><option value="Inna usluga">Inna usługa</option></select></div>
 <div class="form-row">
 <div class="form-field"><label for="provider-location">Lokalizacja</label><input id="provider-location" name="providerLocation" type="text" placeholder="Np. Warszawa, Mokotów" required></div>
@@ -95,6 +95,7 @@
 <nav id="bottom-nav" aria-label="Nawigacja dolna"><a href="#start">🧭<span>Start</span></a><a href="#uslugi">🔎<span>Szukaj</span></a><a href="#pomoc">❔<span>Pomoc</span></a><a href="#konto">👤<span>Konto</span></a></nav>
 </main>
 <footer class="footer"><p>Fix&amp;Spacebook - projekt MVP lokalnych usług.</p></footer>
+<script src="services.js"></script>
 <script src="app.js"></script>
 <script src="presentation.js"></script>
 <script type="module" src="auth.js"></script>
