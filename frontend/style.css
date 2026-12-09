@@ -655,3 +655,35 @@ body { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
 #uslugi .service-details[open] > summary::after {
   content: "−";
 }
+
+
+/* Podkategorie rozwijane niezależnie wewnątrz kafelka grupy. */
+#uslugi .service-subcategory {
+  border-top: 1px solid var(--border);
+  padding: 10px 0;
+}
+#uslugi .service-subcategory > summary {
+  cursor: pointer;
+  color: var(--navy);
+  font-weight: 700;
+  list-style: none;
+  padding: 7px 2px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+#uslugi .service-subcategory > summary::-webkit-details-marker {
+  display: none;
+}
+#uslugi .service-subcategory > summary::after {
+  content: "＋";
+  color: var(--blue);
+  font-size: 1.05rem;
+}
+#uslugi .service-subcategory[open] > summary::after {
+  content: "−";
+}
+#uslugi .service-subcategory .service-options {
+  padding-top: 8px;
+}
