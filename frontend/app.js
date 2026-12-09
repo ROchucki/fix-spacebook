@@ -451,9 +451,15 @@ if (categorySelect) categorySelect.after(chosenServiceNote);
 
 document.querySelectorAll(".service-option").forEach(link => {
   link.addEventListener("click", () => {
-    if (!categorySelect) return;
-    categorySelect.value = link.dataset.serviceCategory;
-    categorySelect.dispatchEvent(new Event("change"));
+    const selectedPath = link.dataset.serviceCategory;
+    if (categorySelect) {
+      categorySelect.value = selectedPath;
+      categorySelect.dispatchEvent(new Event("change"));
+    }
+    if (providerCategorySelect) {
+      providerCategorySelect.value = selectedPath;
+      providerCategorySelect.dispatchEvent(new Event("change"));
+    }
     chosenServiceNote.textContent =
       "Wybrana usługa: " + link.dataset.serviceName;
   });
