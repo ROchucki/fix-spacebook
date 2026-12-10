@@ -619,3 +619,81 @@ body { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
   padding: 0 14px;
   margin: 14px 0;
 }
+
+
+/* Katalog główny: kafelki kategorii w jednej pionowej liście. */
+#uslugi .service-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+#uslugi .service-card {
+  width: 100%;
+}
+
+#uslugi .service-details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  list-style: none;
+}
+
+#uslugi .service-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+#uslugi .service-details > summary::after {
+  content: "＋";
+  margin-left: 12px;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+#uslugi .service-details[open] > summary::after {
+  content: "−";
+}
+
+
+/* Podkategorie rozwijane niezależnie wewnątrz kafelka grupy. */
+#uslugi .service-subcategory {
+  border-top: 1px solid var(--border);
+  padding: 10px 0;
+}
+#uslugi .service-subcategory > summary {
+  cursor: pointer;
+  color: var(--navy);
+  font-weight: 700;
+  list-style: none;
+  padding: 7px 2px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+#uslugi .service-subcategory > summary::-webkit-details-marker {
+  display: none;
+}
+#uslugi .service-subcategory > summary::after {
+  content: "＋";
+  color: var(--blue);
+  font-size: 1.05rem;
+}
+#uslugi .service-subcategory[open] > summary::after {
+  content: "−";
+}
+#uslugi .service-subcategory .service-options {
+  padding-top: 8px;
+}
+
+.preview-notice {
+  padding: 9px 14px;
+  background: #fff4d6;
+  color: #684d12;
+  border-bottom: 1px solid #e8d59e;
+  text-align: center;
+  font-size: .88rem;
+  font-weight: 600;
+}
